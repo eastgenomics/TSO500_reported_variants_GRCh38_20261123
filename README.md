@@ -41,7 +41,7 @@ To start from a later stage, give it as an argument. For example, after editing 
 - 7,999 records, of which 8 are panel_of_normals and 7,991 are PASS
 - records md5 `e853240db1bfa9e9dd7d7dbf21fec282` (printed at the end)
 
-A clean run on 1 Dec 2026 reproduced the 30 Nov 2026 file byte-for-byte. Stages 1c and 1d query the live VariantValidator service, so if that service changes, the md5 can change too. If it does, check the differences before using the new file.
+Stages 1c and 1d query the live VariantValidator service, so if that service changes, the md5 can change too. If it does, check the differences before using the new file.
 
 ## Correcting a variant
 

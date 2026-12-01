@@ -1,0 +1,10 @@
+# All data and outputs stay out of git (the source workbook holds specimen identifiers)
+work/
+*.xlsx
+*.vcf
+*.vcf.gz
+*.tbi
+*.log
+.venv/
+__pycache__/
+.claude/

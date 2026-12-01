@@ -98,7 +98,8 @@ with open(args.output, "w") as out:
     out.write("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n")
     for (chrom, pos, ref, alt), hgvs in sorted(records.items(), key=lambda x: (chrom_order.get(x[0][0], 99), x[0][1])):
         rows = variants.loc[hgvs]
-        clean = lambda s: str(s).replace(" ", "_").replace(";", "%3B").replace("=", "%3D")
+        # Same encoding as clean() in fix_failed_variants.py: "," must be encoded because stage 1d splits on it
+        clean = lambda s: str(s).replace(" ", "_").replace(";", "%3B").replace("=", "%3D").replace(",", "%2C")
         info = ";".join([
             f"GENE={clean(rows['Gene'].iloc[0])}",
             f"HGVSC={','.join(map(clean, hgvs))}",
